@@ -17,36 +17,33 @@ const projects = [
       "Full-stack e-commerce platform for selling Ethiopian traditional products. Features admin panel, shopping cart, favorites, and Amharic language support with integrated payment methods.",
     image: "/habeshaTreasure.PNG?height=400&width=600",
     link: "https://github.com/HenzoZgreat/Habesha-Treasure-FullStack",
-    deployLink: "#",
-    tags: ["React", "Tailwind", "E-commerce"],
+    deployLink: "https://habesha-treasure-frontend.vercel.app/",
+    tags: ["React", "Tailwind", "E-commerce", "Java Spring Boot", "MySQL"],
   },
   {
-    title: "DEUTSCHE MEDIZIN Backend",
+    title: "Student Managment System for Deutsche Medizin Collage",
     description:
-      "Comprehensive student management system backend for a real college. Handles student registration, transcripts, assessment reports, and admin functionalities.",
+      "A comprehensive student management system developed for a real college that currently uses it. Handles student registration, transcripts, assessment reports, student records, and administrative operations.",
     image: "/DeutscheLandingPage.PNG?height=400&width=600",
     link: "#",
-    deployLink: "#",
-    tags: ["Java", "Spring Boot", "Backend"],
+    deployLink: "https://xn--deutsche-hochschule-fr-medizin-college-17d.tech/",
+    tags: ["React", "Tailwind", "E-commerce", "Java Spring Boot", "MySQL"],
   },
   {
-    title: "DEUTSCHE MEDIZIN Frontend",
+    title: "Workiye Baltena (ወርቅዬ ባልተና)",
     description:
-      "Frontend for the student management system providing intuitive interface for student and admin operations.",
-    image: "/DeutscheLandingPage.PNG?height=400&width=600",
+      "A modern e-commerce platform designed to bring traditional Ethiopian baltena products to customers across Ethiopia, featuring product browsing, online ordering, Progressive Web Apps (PWA), and Telegram integration for product discovery and customer orders.",
+    image: "/workiye-baltena.png?height=400&width=600",
     link: "#",
-    deployLink: "https://deutsche-medizin-collage-frontend-n.vercel.app/",
-    tags: ["React", "Vite", "Tailwind"],
+    deployLink: "https://workeye-baltena.vercel.app/",
+    tags: [
+      "Next.js",
+      "Supabase",
+      "Tailwind CSS",
+      "PWA",
+      "Telegram Integration",
+    ],
   },
-  {
-  title: "Workiye Baltena (ወርቅዬ ባልተና)",
-  description:
-    "A modern e-commerce platform designed to bring traditional Ethiopian baltena products to customers across Ethiopia, featuring product browsing, online ordering, Progressive Web Apps (PWA), and Telegram integration for product discovery and customer orders.",
-  image: "/workiye-baltena.png?height=400&width=600",
-  link: "#",
-  deployLink: "https://workeye-baltena.vercel.app/",
-  tags: ["Next.js", "Supabase", "Tailwind CSS", "PWA", "Telegram Integration"],
-},
   {
     title: "Adinas General Hospital",
     description:
@@ -206,4 +203,3 @@ export default function Page() {
     </div>
   );
 }
-
