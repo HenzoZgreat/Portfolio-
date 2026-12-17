@@ -1,7 +1,6 @@
 "use client";
 
 import { Button } from "@/components/ui/button";
-import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { useState } from "react";
@@ -34,7 +33,7 @@ export default function ContactForm() {
       } else {
         toast.error(response.message);
       }
-    } catch (error) {
+    } catch {
       toast.error("Something went wrong. Please try again.");
     } finally {
       setPending(false);
@@ -49,53 +48,54 @@ export default function ContactForm() {
   };
 
   return (
-    <Card className="p-6">
-      <form onSubmit={handleSubmit} className="space-y-4">
-        <div>
-          <label htmlFor="name" className="block text-sm font-medium mb-2">
-            Your Name
-          </label>
+    <div className="contact-form-card">
+      <form onSubmit={handleSubmit} className="contact-form">
+        <div className="contact-field">
           <Input
             id="name"
             name="name"
+            placeholder=" "
             value={formData.name}
             onChange={handleChange}
             required
+            minLength={2}
             disabled={pending}
+            autoComplete="name"
           />
+          <label htmlFor="name">Your name</label>
         </div>
-        <div>
-          <label htmlFor="email" className="block text-sm font-medium mb-2">
-            Your Email
-          </label>
+        <div className="contact-field">
           <Input
             id="email"
             name="email"
             type="email"
+            placeholder=" "
             value={formData.email}
             onChange={handleChange}
             required
             disabled={pending}
+            autoComplete="email"
           />
+          <label htmlFor="email">Your email</label>
         </div>
-        <div>
-          <label htmlFor="message" className="block text-sm font-medium mb-2">
-            Message
-          </label>
+        <div className="contact-field">
           <Textarea
             id="message"
             name="message"
+            placeholder=" "
             value={formData.message}
             onChange={handleChange}
             required
             disabled={pending}
             rows={5}
+            minLength={10}
           />
+          <label htmlFor="message">Your message</label>
         </div>
-        <Button type="submit" className="w-full" disabled={pending}>
+        <Button type="submit" className="portfolio-button portfolio-button-primary" disabled={pending}>
           {pending ? "Sending..." : "Send Message"}
         </Button>
       </form>
-    </Card>
+    </div>
   );
 }

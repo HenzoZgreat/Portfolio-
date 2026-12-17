@@ -1,81 +1,76 @@
-import { Card } from "@/components/ui/card";
 import {
+  Cloud,
   Code,
-  Zap,
   Database,
   GitBranch,
   Github,
-  Package,
-  Cloud,
-  Terminal,
-  BookOpen,
   Layers,
+  Package,
+  Terminal,
+  Zap,
 } from "lucide-react";
+import type { LucideIcon } from "lucide-react";
+import { portfolio } from "@/data/portfolio";
+import Reveal from "./reveal";
 
-const technologies = [
-  {
-    category: "Frontend",
-    skills: [
-      { name: "React", icon: Code },
-      { name: "Next.js", icon: Zap },
-      { name: "Vite", icon: Zap },
-      { name: "TailwindCSS", icon: Layers },
-      { name: "Bootstrap", icon: Code },
-      { name: "TypeScript", icon: Code },
-    ],
-  },
-  {
-    category: "Backend",
-    skills: [
-      { name: "Java", icon: Code },
-      { name: "Spring Boot", icon: Package },
-      { name: "Python", icon: Code },
-      { name: "FastAPI", icon: Zap },
-    ],
-  },
-  {
-    category: "Database",
-    skills: [
-      { name: "MySQL", icon: Database },
-      { name: "MongoDB", icon: Database },
-      { name: "PostgreSQL", icon: Database },
-    ],
-  },
-  {
-    category: "Tools & Platforms",
-    skills: [
-      { name: "Git", icon: GitBranch },
-      { name: "GitHub", icon: Github },
-      { name: "Docker", icon: Package },
-      { name: "Railway", icon: Cloud },
-      { name: "Vercel", icon: Cloud },
-      { name: "Linux", icon: Terminal },
-    ],
-  },
-];
+const skillIcons: Record<string, LucideIcon> = {
+  React: Code,
+  "Next.js": Zap,
+  Vite: Zap,
+  TailwindCSS: Layers,
+  "Tailwind CSS": Layers,
+  Bootstrap: Code,
+  TypeScript: Code,
+  Java: Code,
+  "Spring Boot": Package,
+  Python: Code,
+  FastAPI: Zap,
+  MySQL: Database,
+  MongoDB: Database,
+  PostgreSQL: Database,
+  Git: GitBranch,
+  GitHub: Github,
+  Docker: Package,
+  Railway: Cloud,
+  Vercel: Cloud,
+  Linux: Terminal,
+};
+
+const marqueeSkills = portfolio.skills.flatMap((group) => group.items);
 
 export default function TechStack() {
   return (
-    <div className="grid gap-6 md:grid-cols-2">
-      {technologies.map((tech) => (
-        <Card key={tech.category} className="p-6">
-          <h3 className="text-lg font-semibold mb-6">{tech.category}</h3>
-          <div className="grid grid-cols-2 gap-4">
-            {tech.skills.map((skill) => {
-              const IconComponent = skill.icon;
-              return (
-                <div
-                  key={skill.name}
-                  className="flex items-center gap-2 rounded-md bg-primary/5 px-3 py-2 text-sm font-medium text-primary ring-1 ring-inset ring-primary/20 hover:bg-primary/10 transition-colors"
-                >
-                  <IconComponent className="h-4 w-4 flex-shrink-0" />
-                  <span>{skill.name}</span>
-                </div>
-              );
-            })}
-          </div>
-        </Card>
-      ))}
-    </div>
+    <>
+      <div className="technology-marquee" aria-label="Technology stack">
+        <div className="marquee-track">
+          {[...marqueeSkills, ...marqueeSkills].map((skill, index) => (
+            <span key={`${skill}-${index}`}>{skill}</span>
+          ))}
+        </div>
+      </div>
+      <div className="skill-grid">
+        {portfolio.skills.map((group, index) => (
+          <Reveal key={group.category} className="skill-reveal">
+            <article
+              className="skill-card"
+              style={{ transitionDelay: `${(index % 2) * 80}ms` }}
+            >
+              <h3><span aria-hidden="true">{group.symbol}</span>{group.category}</h3>
+              <div className="skill-pills">
+                {group.items.map((skill) => {
+                  const Icon = skillIcons[skill] ?? Code;
+                  return (
+                    <span key={skill}>
+                      <Icon aria-hidden="true" />
+                      {skill}
+                    </span>
+                  );
+                })}
+              </div>
+            </article>
+          </Reveal>
+        ))}
+      </div>
+    </>
   );
 }

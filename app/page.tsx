@@ -1,203 +1,277 @@
-import { Button } from "@/components/ui/button";
-import { Github, Linkedin, Mail, Instagram, Send } from "lucide-react";
+import {
+  Github,
+  Instagram,
+  Linkedin,
+  Mail,
+  Send,
+  ArrowDown,
+  Download,
+} from "lucide-react";
 import Link from "next/link";
-import ContactForm from "./components/contact-form";
-import Navbar from "./components/navbar";
-import ProfileImage from "./components/profile-Image";
-import TechStack from "./components/tech-stack";
-import TypingAnimation from "./components/typing-animation";
-import FeaturedProjectCard from "./components/FeaturedProjectCard";
+import { portfolio } from "@/data/portfolio";
 import AboutMe from "./components/about-me";
 import CallMe from "./components/call-me";
+import ContactForm from "./components/contact-form";
+import ExperienceTimeline from "./components/experience-timeline";
+import Navbar from "./components/navbar";
+import PortfolioEffects from "./components/portfolio-effects";
+import ProfileImage from "./components/profile-Image";
+import ProjectGallery from "./components/project-gallery";
+import Reveal from "./components/reveal";
+import TechStack from "./components/tech-stack";
+import TypingAnimation from "./components/typing-animation";
 
-const projects = [
+const socialLinks = [
+  { label: "GitHub", href: portfolio.socials.github, icon: Github },
   {
-    title: "Habesha Treasure",
-    description:
-      "Full-stack e-commerce platform for selling Ethiopian traditional products. Features admin panel, shopping cart, favorites, and Amharic language support with integrated payment methods.",
-    image: "/habeshaTreasure.PNG?height=400&width=600",
-    link: "https://github.com/HenzoZgreat/Habesha-Treasure-FullStack",
-    deployLink: "https://habesha-treasure-frontend.vercel.app/",
-    tags: ["React", "Tailwind", "E-commerce", "Java Spring Boot", "MySQL"],
+    label: "LinkedIn",
+    href: portfolio.socials.linkedin,
+    icon: Linkedin,
   },
   {
-    title: "Student Managment System for Deutsche Medizin Collage",
-    description:
-      "A comprehensive student management system developed for a real college that currently uses it. Handles student registration, transcripts, assessment reports, student records, and administrative operations.",
-    image: "/DeutscheLandingPage.PNG?height=400&width=600",
-    link: "#",
-    deployLink: "https://xn--deutsche-hochschule-fr-medizin-college-17d.tech/",
-    tags: ["React", "Tailwind", "E-commerce", "Java Spring Boot", "MySQL"],
+    label: "Instagram",
+    href: portfolio.socials.instagram,
+    icon: Instagram,
   },
   {
-    title: "Workiye Baltena (ወርቅዬ ባልተና)",
-    description:
-      "A modern e-commerce platform designed to bring traditional Ethiopian baltena products to customers across Ethiopia, featuring product browsing, online ordering, Progressive Web Apps (PWA), and Telegram integration for product discovery and customer orders.",
-    image: "/workiye-baltena.png?height=400&width=600",
-    link: "#",
-    deployLink: "https://workeye-baltena.vercel.app/",
-    tags: [
-      "Next.js",
-      "Supabase",
-      "Tailwind CSS",
-      "PWA",
-      "Telegram Integration",
-    ],
+    label: "Telegram",
+    href: `https://t.me/${portfolio.socials.telegramUsername}`,
+    icon: Send,
   },
   {
-    title: "Adinas General Hospital",
-    description:
-      "A professional hospital website designed to establish a strong online presence, showcase healthcare services, and provide visitors with easy access to important hospital information.",
-    image: "/adinas.png?height=400&width=600",
-    link: "#",
-    deployLink: "https://afilass-general-pro-wg4z.vercel.app/",
-    tags: ["Next.js", "Node.js", "Tailwind CSS"],
-  },
-  {
-    title: "Genesis Agricultural Business",
-    description:
-      "A modern business website developed to showcase agricultural products and services, strengthen the company's digital presence, and provide customers with an accessible online experience.",
-    image: "/genesis.jpg?height=400&width=600",
-    link: "#",
-    deployLink: "https://genesis-mu-amber.vercel.app/",
-    tags: ["Next.js", "Tailwind CSS", "TypeScript"],
-  },
-  {
-    title: "Matrix Calculator App",
-    description:
-      "A sophisticated matrix calculation application with intuitive UI for performing advanced matrix operations, easy manipulation and seamless copy-paste functionality.",
-    image: "/matrixCalculator.PNG?height=400&width=600",
-    link: "https://github.com/HenzoZgreat/Matrix-Calculator-App",
-    deployLink: "https://matrix-calculator-app-6u2u.vercel.app/",
-    tags: ["Next.js", "Tailwind", "ShadCn"],
+    label: "Email",
+    href: `mailto:${portfolio.contact.email}`,
+    icon: Mail,
   },
 ];
 
+const [firstName, ...lastName] = portfolio.identity.name.split(" ");
+const frontendSkills =
+  portfolio.skills.find((group) => group.category === "Frontend")?.items ?? [];
+const backendSkills =
+  portfolio.skills.find((group) => group.category === "Backend")?.items ?? [];
+
 export default function Page() {
   return (
-    <div className="min-h-screen bg-background">
+    <div className="portfolio-shell min-h-screen">
+      <PortfolioEffects />
       <Navbar />
 
-      <main className="container px-4 md:px-6">
-        {/* Hero Section */}
-        <section id="about" className="py-12 md:py-24 lg:py-32">
-          <div className="flex justify-center">
-            <div className="inline-flex flex-col items-center gap-10 md:flex-row md:items-center">
-              {/* Left: Text Content */}
-              <div className="flex flex-col justify-center space-y-6">
-                <div className="space-y-2">
-                  <h1 className="text-3xl font-bold tracking-tighter sm:text-4xl md:text-5xl lg:text-6xl/none">
-                    Henok Eshetu
-                  </h1>
-                  <p className="text-lg font-semibold text-primary">
-                    <TypingAnimation />
-                  </p>
-                </div>
-                <p className="text-gray-500 md:text-lg dark:text-gray-400 max-w-xl">
-                  Backend-focused full stack developer specializing in scalable
-                  systems. Building elegant solutions with Java, Python, and
-                  React.
-                </p>
-                <div className="flex flex-wrap gap-3 pt-4">
-                  <Link href="https://github.com/HenzoZgreat" target="_blank">
-                    <Button variant="outline" size="icon">
-                      <Github className="h-4 w-4" />
-                      <span className="sr-only">GitHub</span>
-                    </Button>
-                  </Link>
-                  <Link
-                    href="https://www.linkedin.com/in/henokeshe2/"
-                    target="_blank"
-                  >
-                    <Button variant="outline" size="icon">
-                      <Linkedin className="h-4 w-4" />
-                      <span className="sr-only">LinkedIn</span>
-                    </Button>
-                  </Link>
-                  <Link
-                    href="https://www.instagram.com/henzo_z_great/"
-                    target="_blank"
-                  >
-                    <Button variant="outline" size="icon">
-                      <Instagram className="h-4 w-4" />
-                      <span className="sr-only">Instagram</span>
-                    </Button>
-                  </Link>
-                  <Link href="https://t.me/henokeshe2" target="_blank">
-                    <Button variant="outline" size="icon">
-                      <Send className="h-4 w-4" />
-                      <span className="sr-only">Telegram</span>
-                    </Button>
-                  </Link>
-                  <Link href="mailto:henokeshe2@gmail.com">
-                    <Button variant="outline" size="icon">
-                      <Mail className="h-4 w-4" />
-                      <span className="sr-only">Email</span>
-                    </Button>
-                  </Link>
-                </div>
+      <main>
+        <section id="home" className="hero-section scroll-mt-24">
+          <div className="site-container hero-grid">
+            <Reveal className="hero-copy">
+              <h1 className="hero-title">
+                Hi, I&apos;m
+                <br />
+                {firstName} <em>{lastName.join(" ")}</em>
+              </h1>
+              <p className="role-line">
+                <span className="role-prefix">&gt;</span> <TypingAnimation />
+              </p>
+              <p className="hero-lead">{portfolio.identity.summary}</p>
+              <div className="hero-actions">
+                <Link
+                  className="portfolio-button portfolio-button-primary"
+                  href={portfolio.resumePath}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <Download aria-hidden="true" />
+                  View Resume
+                </Link>
+                <Link
+                  className="portfolio-button portfolio-button-ghost"
+                  href="#projects"
+                >
+                  View Projects <ArrowDown aria-hidden="true" />
+                </Link>
               </div>
+              <div className="social-links" aria-label="Social profiles">
+                {socialLinks.map(({ label, href, icon: Icon }) => (
+                  <Link
+                    key={label}
+                    href={href}
+                    target={href.startsWith("mailto:") ? undefined : "_blank"}
+                    rel={
+                      href.startsWith("mailto:")
+                        ? undefined
+                        : "noopener noreferrer"
+                    }
+                    aria-label={label}
+                  >
+                    <Icon aria-hidden="true" />
+                  </Link>
+                ))}
+              </div>
+            </Reveal>
 
-              {/* Right: Profile Image */}
-              <div className="flex justify-center">
-                <ProfileImage />
+            <Reveal className="hero-portrait">
+              <div className="portrait-wrap">
+                <div className="ethiopian-stripe" aria-hidden="true">
+                  <i />
+                  <i />
+                  <i />
+                </div>
+                <div className="portrait-frame">
+                  <ProfileImage />
+                </div>
+                {frontendSkills.length > 0 && (
+                  <span className="tech-chip chip-top">
+                    {frontendSkills.slice(0, 2).join(" · ")}
+                  </span>
+                )}
+                {backendSkills.length > 0 && (
+                  <span className="tech-chip chip-right">
+                    {backendSkills.slice(0, 2).join(" · ")}
+                  </span>
+                )}
+                {backendSkills.length > 2 && (
+                  <span className="tech-chip chip-left">
+                    {backendSkills.slice(2, 4).join(" · ")}
+                  </span>
+                )}
               </div>
-            </div>
+            </Reveal>
           </div>
         </section>
 
-        {/* New About Me Section */}
         <AboutMe />
+        <ExperienceTimeline />
 
-        {/* Featured Projects Section */}
-        <section id="projects" className="py-12 md:py-24 lg:py-32">
-          <div className="container px-4 md:px-6">
-            <h2 className="text-3xl font-bold tracking-tighter sm:text-4xl md:text-5xl mb-12 text-center">
-              Projects
-            </h2>
-            <div className="space-y-12 md:space-y-20">
-              {projects.map((project, index) => (
-                <FeaturedProjectCard
-                  key={project.title}
-                  {...project}
-                  reversed={index % 2 !== 0}
-                />
-              ))}
+        <section id="projects" className="portfolio-section scroll-mt-24">
+          <div className="site-container">
+            <div className="section-heading">
+              <p className="eyebrow">Selected work</p>
+              <h2>Projects</h2>
+              <p className="section-subtitle">
+                A selection of applications and websites I&apos;ve built.
+              </p>
             </div>
+            <ProjectGallery />
           </div>
         </section>
 
-        {/* Tech Stack Section */}
-        <section className="py-12 md:py-24 lg:py-24">
-          <div className="container px-4 md:px-6">
-            <h2 className="text-3xl font-bold tracking-tighter sm:text-4xl md:text-5xl mb-12 text-center">
-              Tech Stack
-            </h2>
+        <section
+          id="skills"
+          className="portfolio-section section-alt scroll-mt-24"
+        >
+          <div className="site-container">
+            <div className="section-heading">
+              <p className="eyebrow">Toolbox</p>
+              <h2>Technical skills</h2>
+              <p className="section-subtitle">
+                Technologies I use to design, build, and ship software.
+              </p>
+            </div>
             <TechStack />
           </div>
         </section>
 
-        {/* Contact Form Section */}
-        <section id="contact" className="py-12 md:py-24 lg:py-32">
-          <div className="container px-4 md:px-6">
-            <div className="mx-auto max-w-2xl">
-              <h2 className="text-3xl font-bold tracking-tighter sm:text-4xl md:text-5xl mb-12 text-center">
-                Get in Touch
-              </h2>
+        {/* <section id="education" className="portfolio-section scroll-mt-24">
+          <div className="site-container">
+            <div className="section-heading">
+              <p className="eyebrow">Education</p>
+              <h2>Academic background</h2>
+            </div>
+            <Reveal className="education-card">
+              <div className="education-icon" aria-hidden="true">
+                🎓
+              </div>
+              <div>
+                <p className="education-degree">
+                  {portfolio.identity.education.degree}
+                </p>
+                <h3>{portfolio.identity.education.field}</h3>
+                <p className="education-school">
+                  {portfolio.identity.education.institution}
+                </p>
+                <p className="education-detail">
+                  {portfolio.identity.education.durationYears} years of
+                  academic and practical training.{" "}
+                  {portfolio.identity.education.details}
+                </p>
+              </div>
+              <span className="education-duration">
+                {portfolio.identity.education.durationYears} years
+              </span>
+            </Reveal>
+          </div>
+        </section> */}
+
+        <section
+          id="contact"
+          className="portfolio-section contact-section scroll-mt-24"
+        >
+          <div className="site-container">
+            <div className="section-heading">
+              <p className="eyebrow">Contact</p>
+              <h2>Let&apos;s build something together.</h2>
+            </div>
+            <div className="contact-layout">
+              <Reveal className="contact-copy">
+                <p className="section-subtitle">
+                  Have a project, job opportunity, or technical inquiry? Get in
+                  touch through the form or one of my profiles.
+                </p>
+                <div className="contact-methods">
+                  <a href={`mailto:${portfolio.contact.email}`}>
+                    <Mail aria-hidden="true" />
+                    <span>
+                      <small>Email</small>
+                      {portfolio.contact.email}
+                    </span>
+                  </a>
+                  <a
+                    href={`https://t.me/${portfolio.socials.telegramUsername}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <Send aria-hidden="true" />
+                    <span>
+                      <small>Telegram</small>@
+                      {portfolio.socials.telegramUsername}
+                    </span>
+                  </a>
+                  <a
+                    href={portfolio.socials.github}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <Github aria-hidden="true" />
+                    <span>
+                      <small>GitHub</small>
+                      {portfolio.socials.github.split("/").pop()}
+                    </span>
+                  </a>
+                  <a
+                    href={portfolio.socials.linkedin}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <Linkedin aria-hidden="true" />
+                    <span>
+                      <small>LinkedIn</small>Connect with me
+                    </span>
+                  </a>
+                </div>
+              </Reveal>
               <ContactForm />
             </div>
           </div>
         </section>
 
-        {/* Call Me / Direct Contact Section */}
         <CallMe />
       </main>
 
-      <footer className="border-t">
-        <div className="container py-6 w-full shrink-0 px-4 md:px-6 text-center">
-          <p className="text-xs text-gray-500 dark:text-gray-400">
-            © 2026 Henok Eshetu. All rights reserved.
-          </p>
+      <footer className="portfolio-footer">
+        <div className="site-container footer-inner">
+          <span>
+            © {new Date().getFullYear()} {portfolio.identity.name}.
+          </span>
+          <span className="footer-note">
+            Built with care in {portfolio.identity.country}
+          </span>
         </div>
       </footer>
     </div>

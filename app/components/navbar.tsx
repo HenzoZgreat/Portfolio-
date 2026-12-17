@@ -1,97 +1,98 @@
 "use client";
 
-import { Button } from "@/components/ui/button";
 import { Menu, X } from "lucide-react";
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { ThemeToggle } from "@/components/theme-toggle";
+import { portfolio } from "@/data/portfolio";
+
+const navigation = [
+  { label: "About", href: "#about" },
+  { label: "Experience", href: "#experience" },
+  { label: "Projects", href: "#projects" },
+  { label: "Skills", href: "#skills" },
+  { label: "Education", href: "#education" },
+  { label: "Contact", href: "#contact" },
+];
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
+  const [isScrolled, setIsScrolled] = useState(false);
+  const [activeSection, setActiveSection] = useState("");
+
+  useEffect(() => {
+    const updateNavigation = () => {
+      setIsScrolled(window.scrollY > 20);
+      let current = "";
+      for (const { href } of navigation) {
+        const section = document.querySelector<HTMLElement>(href);
+        if (section && section.getBoundingClientRect().top <= 150) {
+          current = href;
+        }
+      }
+      setActiveSection(current);
+    };
+
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setIsOpen(false);
+    };
+
+    window.addEventListener("scroll", updateNavigation, { passive: true });
+    window.addEventListener("keydown", closeOnEscape);
+    updateNavigation();
+    return () => {
+      window.removeEventListener("scroll", updateNavigation);
+      window.removeEventListener("keydown", closeOnEscape);
+    };
+  }, []);
+
+  const closeMenu = () => setIsOpen(false);
 
   return (
-    <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
-      <div className="container flex h-14 items-center px-4 md:px-6">
-        {/* Left: Logo */}
-        <Link className="flex items-center space-x-2 pl-4" href="/">
-          <span className="font-bold">Henok Eshetu</span>
+    <header className={`portfolio-nav ${isScrolled ? "nav-scrolled" : ""}`}>
+      <div className="site-container nav-inner">
+        <Link className="brand" href="#home" onClick={closeMenu}>
+          <span className="brand-mark">
+            {portfolio.identity.name.charAt(0)}
+          </span>
+          <span>
+            {portfolio.identity.name.split(" ")[0]}
+            <span className="brand-period">.</span>
+          </span>
         </Link>
 
-        {/* Center: Navigation (Desktop) */}
-        <nav className="hidden md:flex items-center space-x-8 flex-1 justify-center">
-          <Link
-            href="#about"
-            className="text-sm font-medium transition-colors hover:text-foreground/80"
-          >
-            About
-          </Link>
-          <Link
-            href="#projects"
-            className="text-sm font-medium transition-colors hover:text-foreground/80"
-          >
-            Projects
-          </Link>
-          <Link
-            href="#contact"
-            className="text-sm font-medium transition-colors hover:text-foreground/80"
-          >
-            Contact
-          </Link>
+        <nav
+          id="primary-navigation"
+          className={`nav-links ${isOpen ? "nav-links-open" : ""}`}
+          aria-label="Primary navigation"
+        >
+          {navigation.map(({ label, href }) => (
+            <Link
+              key={href}
+              href={href}
+              className={activeSection === href ? "nav-link-active" : ""}
+              aria-current={activeSection === href ? "location" : undefined}
+              onClick={closeMenu}
+            >
+              {label}
+            </Link>
+          ))}
         </nav>
 
-        {/* Right: Resume Button (Desktop) & Hamburger (Mobile) */}
-        <div className="flex items-center gap-4 ml-auto">
-          <Button variant="outline" className="hidden md:inline-flex pr-4" asChild>
-            <Link href="/Henok_Eshetul_Professional_CV.pdf" target="_blank" rel="noopener noreferrer">
-              Resume
-            </Link>
-          </Button>
-
-          {/* Mobile Hamburger */}
+        <div className="nav-actions">
+          <ThemeToggle />
           <button
-            className="md:hidden p-2"
-            onClick={() => setIsOpen(!isOpen)}
-            aria-label="Toggle menu"
+            type="button"
+            className="icon-button mobile-menu-button"
+            onClick={() => setIsOpen((open) => !open)}
+            aria-label={isOpen ? "Close navigation menu" : "Open navigation menu"}
+            aria-expanded={isOpen}
+            aria-controls="primary-navigation"
           >
-            {isOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+            {isOpen ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}
           </button>
-
-          {/* Mobile Resume Button */}
-          <Button variant="outline" className="md:hidden pr-2" asChild>
-            <Link href="/Resume-CV.pdf" target="_blank" rel="noopener noreferrer">
-              Resume
-            </Link>
-          </Button>
         </div>
       </div>
-
-      {/* Mobile Navigation Menu */}
-      {isOpen && (
-        <div className="md:hidden border-t bg-background">
-          <nav className="flex flex-col space-y-3 p-4">
-            <Link
-              href="#about"
-              className="text-sm font-medium transition-colors hover:text-foreground/80"
-              onClick={() => setIsOpen(false)}
-            >
-              About
-            </Link>
-            <Link
-              href="#projects"
-              className="text-sm font-medium transition-colors hover:text-foreground/80"
-              onClick={() => setIsOpen(false)}
-            >
-              Projects
-            </Link>
-            <Link
-              href="#contact"
-              className="text-sm font-medium transition-colors hover:text-foreground/80"
-              onClick={() => setIsOpen(false)}
-            >
-              Contact
-            </Link>
-          </nav>
-        </div>
-      )}
     </header>
   );
 }

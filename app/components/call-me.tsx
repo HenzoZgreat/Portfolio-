@@ -1,30 +1,37 @@
 "use client";
 
 import { Button } from "@/components/ui/button";
-import { PhoneCall, Copy, Check, Send, Sparkles, MessageSquare } from "lucide-react";
-import { useState } from "react";
+import { PhoneCall, Copy, Check, Send } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
+import { portfolio } from "@/data/portfolio";
 
-interface CallMeProps {
-  phoneNumber?: string;
-  telegramUsername?: string;
-}
-
-export default function CallMe({
-  phoneNumber = "+251967468126",
-  telegramUsername = "henokeshe2",
-}: CallMeProps) {
+export default function CallMe() {
+  const { phone } = portfolio.contact;
+  const { telegramUsername } = portfolio.socials;
   const [copied, setCopied] = useState(false);
+  const copyTimeout = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-  const formattedPhone = phoneNumber.startsWith("+")
-    ? phoneNumber.replace(/(\+\d{3})(\d{3})(\d{3})(\d{3})/, "$1 $2 $3 $4")
-    : phoneNumber;
+  useEffect(() => {
+    return () => {
+      if (copyTimeout.current) clearTimeout(copyTimeout.current);
+    };
+  }, []);
 
-  const handleCopy = () => {
-    navigator.clipboard.writeText(phoneNumber);
-    setCopied(true);
-    toast.success("Phone number copied to clipboard!");
-    setTimeout(() => setCopied(false), 2500);
+  const formattedPhone = phone.startsWith("+")
+    ? phone.replace(/(\+\d{3})(\d{3})(\d{3})(\d{3})/, "$1 $2 $3 $4")
+    : phone;
+
+  const handleCopy = async () => {
+    try {
+      await navigator.clipboard.writeText(phone);
+      setCopied(true);
+      toast.success("Phone number copied to clipboard!");
+      if (copyTimeout.current) clearTimeout(copyTimeout.current);
+      copyTimeout.current = setTimeout(() => setCopied(false), 2500);
+    } catch {
+      toast.error("Unable to copy the phone number.");
+    }
   };
 
   return (
@@ -86,7 +93,7 @@ export default function CallMe({
                 asChild
                 className="gap-2 rounded-xl text-xs font-medium bg-primary text-primary-foreground hover:bg-primary/90"
               >
-                <a href={`tel:${phoneNumber}`}>
+                <a href={`tel:${phone}`}>
                   <PhoneCall className="w-4 h-4" />
                   <span>Call Now</span>
                 </a>
