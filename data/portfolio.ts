@@ -92,7 +92,7 @@ export const portfolio: PortfolioData = {
     instagram: "https://www.instagram.com/henzo_z_great/",
     telegramUsername: "henokeshe2",
   },
-  resumePath: "/Henok_Eshetul_Professional_CV.pdf",
+  resumePath: "/Henok_Eshetu_General_Professional_CV.pdf",
   profileImage: "/ProfilePic.png",
   biography: [
     "I’m a developer focused on backend systems, distributed architectures, and full-stack web applications.",
@@ -186,7 +186,7 @@ export const portfolio: PortfolioData = {
         "A sophisticated matrix calculation application with intuitive UI for performing advanced matrix operations, easy manipulation and seamless copy-paste functionality.",
       image: "/matrixCalculator.PNG",
       github: "https://github.com/HenzoZgreat/Matrix-Calculator-App",
-      live: "https://matrix-calculator-app-6u2u.vercel.app/",
+      live: "https://matrix-calculator-app.vercel.app/",
       tags: ["Next.js", "Tailwind", "ShadCn"],
       category: "Web Applications",
     },
